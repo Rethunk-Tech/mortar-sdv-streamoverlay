@@ -223,12 +223,12 @@ public class OverlayTests
         for (int i = 0; i < OverlayServer.MaxInFlight; i++)
         {
             TcpClient client = new();
-            await client.ConnectAsync(IPAddress.Loopback, port);
+            await client.ConnectAsync(IPAddress.Loopback, port, TestContext.Current.CancellationToken);
             held.Add(client);
         }
 
         using var extra = new TcpClient();
-        await extra.ConnectAsync(IPAddress.Loopback, port);
+        await extra.ConnectAsync(IPAddress.Loopback, port, TestContext.Current.CancellationToken);
         using var timeout = new CancellationTokenSource(TimeSpan.FromMilliseconds(250));
         Assert.Equal(0, await extra.GetStream().ReadAsync(new byte[1], timeout.Token));
     }
